@@ -59,7 +59,7 @@ cmd_pull() {
     openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 \
       -pass "file:$RELAY_KEY" -in "$f" -out "${f%.bin}"
   done
-  cat "$work"/*.enc.part > "$work/all.tar.gz"
+  cat "$work"/*.enc.part* > "$work/all.tar.gz"
   echo "[4/4] verifying + extracting"
   local want; want="$(grep plaintext_sha256 "$work/MANIFEST.txt" | cut -d' ' -f2)"
   local got; got="$(sha256sum "$work/all.tar.gz" | cut -d' ' -f1)"
